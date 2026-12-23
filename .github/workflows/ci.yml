@@ -80,6 +80,11 @@ jobs:
           pip install meson
           conan --version
           conan profile detect --force
+          cat >> "$(conan config home)/global.conf" <<'EOF'
+          core.graph:compatibility_plugin=conancenter
+          tools.files.download:retry=5
+          tools.files.download:retry_wait=30
+          EOF
 
       - name: Find and run examples
         shell: bash
